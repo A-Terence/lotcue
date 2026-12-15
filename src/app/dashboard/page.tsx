@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import Link from "next/link";
+import { SiteHeader } from "@/components/SiteHeader";
 import { SignalCard } from "@/components/SignalCard";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Signal } from "@/lib/types";
@@ -28,22 +28,29 @@ async function SignalFeed() {
         : "Could not reach Lotcue API. Configure Supabase env first.";
   }
 
+  const openCount = signals.filter((s) => s.status === "open").length;
+  const closedCount = signals.length - openCount;
+
   return (
     <>
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <Link href="/" className="text-sm text-muted hover:text-foreground">
-            ← Lotcue
-          </Link>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight">
-            Signal desk
-          </h1>
+          <h1 className="text-3xl font-semibold tracking-tight">Dashboard</h1>
           <p className="mt-2 text-sm text-muted">
-            Live and recent setups from your MT4 scanner.
+            Live setups and history — open, hit TP/SL, or expired — whether you
+            took the trade or not.
           </p>
         </div>
-        <div className="rounded-full border border-border bg-card px-3 py-1 text-sm text-muted">
-          {signals.length} shown
+        <div className="flex flex-wrap gap-2 text-sm text-muted">
+          <span className="border border-border bg-card/80 px-3 py-1">
+            {openCount} open
+          </span>
+          <span className="border border-border bg-card/80 px-3 py-1">
+            {closedCount} closed
+          </span>
+          <span className="border border-border bg-card/80 px-3 py-1">
+            {signals.length} total
+          </span>
         </div>
       </div>
 
@@ -62,8 +69,8 @@ async function SignalFeed() {
 
       {!error && signals.length === 0 ? (
         <div className="rounded-2xl border border-border bg-card p-8 text-sm text-muted">
-          No signals yet. Once the MT4 scanner posts to{" "}
-          <code className="font-mono">/api/signals</code>, they will show here.
+          No signals yet. Once the MT4 scanner posts, open and graded history
+          will show here.
         </div>
       ) : null}
 
@@ -80,13 +87,8 @@ function SignalFeedFallback() {
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/" className="text-sm text-muted hover:text-foreground">
-          ← Lotcue
-        </Link>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight">
-          Signal desk
-        </h1>
-        <p className="mt-2 text-sm text-muted">Loading signals…</p>
+        <h1 className="text-3xl font-semibold tracking-tight">Dashboard</h1>
+        <p className="mt-2 text-sm text-muted">Loading signal history…</p>
       </div>
       <div className="h-28 animate-pulse rounded-2xl border border-border bg-card" />
       <div className="h-28 animate-pulse rounded-2xl border border-border bg-card" />
@@ -96,10 +98,15 @@ function SignalFeedFallback() {
 
 export default function DashboardPage() {
   return (
-    <main className="mx-auto w-full max-w-5xl px-6 py-10">
-      <Suspense fallback={<SignalFeedFallback />}>
-        <SignalFeed />
-      </Suspense>
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-6 pb-10 pt-8 sm:pt-10">
+      <div className="mb-10">
+        <SiteHeader />
+      </div>
+      <div className="flex-1">
+        <Suspense fallback={<SignalFeedFallback />}>
+          <SignalFeed />
+        </Suspense>
+      </div>
     </main>
   );
 }
