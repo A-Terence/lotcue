@@ -1,59 +1,112 @@
 import Link from "next/link";
+import Image from "next/image";
+import { SiteHeader } from "@/components/SiteHeader";
+
+const preview = [
+  {
+    direction: "BUY",
+    symbol: "EURUSD",
+    timeframe: "M15",
+    status: "open",
+    statusClass: "bg-accent-soft text-accent",
+    entry: "1.0850 – 1.0855",
+    sl: "1.0820",
+    tp: "1.0900",
+  },
+  {
+    direction: "SELL",
+    symbol: "XAUUSD",
+    timeframe: "M15",
+    status: "hit tp",
+    statusClass: "bg-emerald-500/15 text-emerald-300",
+    entry: "2341 – 2343",
+    sl: "2352",
+    tp: "2320",
+  },
+];
 
 export default function HomePage() {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-6 py-16">
-      <div className="mb-10 inline-flex w-fit items-center rounded-full border border-border bg-card px-3 py-1 text-sm text-muted">
-        Lotcue · forex signal desk
+    <main className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col px-6 pb-10 pt-8 sm:pt-10">
+      <div className="lotcue-rise">
+        <SiteHeader />
       </div>
 
-      <h1 className="max-w-3xl text-5xl font-semibold tracking-tight text-foreground sm:text-6xl">
-        Lotcue
-      </h1>
-      <p className="mt-5 max-w-2xl text-lg leading-8 text-muted">
-        MT4 scanner finds setups. Lotcue stores them, grades outcomes, and pushes
-        entry / SL / TP alerts to Telegram and the web dashboard. You trade
-        manually first.
-      </p>
-
-      <div className="mt-10 flex flex-wrap gap-3">
-        <Link
-          href="/dashboard"
-          className="rounded-xl bg-accent px-5 py-3 text-sm font-medium text-white transition hover:opacity-90"
-        >
-          Open dashboard
-        </Link>
-        <a
-          href="/api/health"
-          className="rounded-xl border border-border bg-card px-5 py-3 text-sm font-medium text-foreground"
-        >
-          API health
-        </a>
-      </div>
-
-      <section className="mt-16 grid gap-4 sm:grid-cols-3">
-        {[
-          {
-            title: "Scanner",
-            body: "MT4 EA watches pairs and posts signals with a shared secret.",
-          },
-          {
-            title: "Alerts",
-            body: "Telegram + web get entry zone, stop loss, take profit, and reason.",
-          },
-          {
-            title: "Outcomes",
-            body: "Signals auto-grade to hit TP / hit SL / expired from price updates.",
-          },
-        ].map((item) => (
-          <div
-            key={item.title}
-            className="rounded-2xl border border-border bg-card p-5 shadow-sm"
-          >
-            <h2 className="text-base font-semibold">{item.title}</h2>
-            <p className="mt-2 text-sm leading-6 text-muted">{item.body}</p>
+      <section className="mt-36 grid items-start gap-10 sm:mt-40 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12">
+        <div className="lotcue-rise">
+          <div className="mb-6 flex items-center gap-4">
+            <Image
+              src="/lotcue-mark.png"
+              alt=""
+              width={72}
+              height={72}
+              className="h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem]"
+              priority
+            />
+            <p className="text-5xl font-semibold tracking-tight text-foreground sm:text-6xl">
+              lotcue
+            </p>
           </div>
-        ))}
+          <h1 className="max-w-md text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Signals you can{" "}
+            <span className="bg-gradient-to-r from-accent to-accent-2 bg-clip-text text-transparent">
+              actually follow
+            </span>
+          </h1>
+          <div className="mt-8">
+            <Link
+              href="/dashboard"
+              className="inline-flex rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-[var(--cta-fg)] transition hover:brightness-110"
+            >
+              Open dashboard
+            </Link>
+          </div>
+          <p className="mt-8 text-xs tracking-wide text-muted/80">
+            Web app · Telegram · Mobile later
+          </p>
+        </div>
+
+        <div className="lotcue-rise-delay relative">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -inset-6 -z-10 rounded-[2rem] bg-[radial-gradient(ellipse_at_center,rgba(47,227,164,0.12),transparent_65%)]"
+          />
+          <div className="overflow-hidden border border-border bg-card/90 shadow-[0_30px_80px_rgba(0,0,0,0.35)] backdrop-blur">
+            <div className="divide-y divide-border">
+              {preview.map((row) => (
+                <div key={row.symbol} className="px-4 py-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p className="text-xs text-muted">{row.timeframe}</p>
+                      <p className="text-base font-semibold tracking-tight text-foreground">
+                        {row.direction} {row.symbol}
+                      </p>
+                    </div>
+                    <span
+                      className={`px-2.5 py-1 text-[10px] font-medium uppercase tracking-wide ${row.statusClass}`}
+                    >
+                      {row.status}
+                    </span>
+                  </div>
+                  <dl className="mt-3 grid grid-cols-3 gap-2 text-xs">
+                    <div>
+                      <dt className="text-muted">Entry</dt>
+                      <dd className="font-mono text-foreground">{row.entry}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-muted">SL</dt>
+                      <dd className="font-mono text-foreground">{row.sl}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-muted">TP</dt>
+                      <dd className="font-mono text-foreground">{row.tp}</dd>
+                    </div>
+                  </dl>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </section>
     </main>
   );

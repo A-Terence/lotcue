@@ -2,15 +2,15 @@ import type { Signal } from "@/lib/types";
 
 const statusStyles: Record<string, string> = {
   open: "bg-accent-soft text-accent",
-  hit_tp: "bg-emerald-100 text-emerald-800",
-  hit_sl: "bg-red-100 text-red-800",
-  expired: "bg-stone-200 text-stone-700",
-  cancelled: "bg-stone-200 text-stone-700",
+  hit_tp: "bg-accent-soft text-accent",
+  hit_sl: "bg-red-500/15 text-danger",
+  expired: "bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)] text-muted",
+  cancelled: "bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)] text-muted",
 };
 
 export function SignalCard({ signal }: { signal: Signal }) {
   return (
-    <article className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+    <article className="border border-border bg-card/80 p-5 backdrop-blur transition hover:border-accent/30">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-sm text-muted">{signal.timeframe}</p>
@@ -19,7 +19,7 @@ export function SignalCard({ signal }: { signal: Signal }) {
           </h2>
         </div>
         <span
-          className={`rounded-full px-3 py-1 text-xs font-medium uppercase tracking-wide ${statusStyles[signal.status] ?? statusStyles.open}`}
+          className={`px-3 py-1 text-xs font-medium uppercase tracking-wide ${statusStyles[signal.status] ?? statusStyles.open}`}
         >
           {signal.status.replaceAll("_", " ")}
         </span>
@@ -28,21 +28,21 @@ export function SignalCard({ signal }: { signal: Signal }) {
       <dl className="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
         <div>
           <dt className="text-muted">Entry</dt>
-          <dd className="font-mono">
+          <dd className="font-mono text-foreground">
             {signal.entry_low} – {signal.entry_high}
           </dd>
         </div>
         <div>
           <dt className="text-muted">SL</dt>
-          <dd className="font-mono">{signal.stop_loss}</dd>
+          <dd className="font-mono text-foreground">{signal.stop_loss}</dd>
         </div>
         <div>
           <dt className="text-muted">TP</dt>
-          <dd className="font-mono">{signal.take_profit}</dd>
+          <dd className="font-mono text-foreground">{signal.take_profit}</dd>
         </div>
         <div>
           <dt className="text-muted">Created</dt>
-          <dd className="font-mono text-xs">
+          <dd className="font-mono text-xs text-foreground">
             {new Date(signal.created_at).toLocaleString()}
           </dd>
         </div>
